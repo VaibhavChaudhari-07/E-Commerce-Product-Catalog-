@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Home - Ecommerce Catalog{% endblock %}
+{% block content %}
+  <h1>Products</h1>
+  <div class="row">
+    {% for product in products %}
+      <div class="col-md-4 mb-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ product.name }}</h5>
+            <p class="card-text">{{ product.description or 'No description yet.' }}</p>
+            <p class="card-text"><strong>${{ '%.2f'|format(product.price) }}</strong></p>
+            <p class="card-text"><small class="text-muted">Stock: {{ product.stock_quantity }}</small></p>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p>No products available yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

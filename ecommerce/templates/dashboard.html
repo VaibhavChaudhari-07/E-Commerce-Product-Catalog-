@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <h2>Welcome, {{ current_user.username }}</h2>
+  <p>Email: {{ current_user.email }}</p>
+  <p>Member since: {{ current_user.created_at.strftime('%Y-%m-%d') }}</p>
+  <h4>Order History</h4>
+  <p>No orders yet. Add products to the cart and checkout soon.</p>
+{% endblock %}
